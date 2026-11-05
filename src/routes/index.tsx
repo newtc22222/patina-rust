@@ -63,6 +63,16 @@ function Home() {
               "Ownership, borrows, and the types you will actually use. For someone who can already read a little code, and has not written Rust.",
             )}
       </p>
+      <p className="mt-3 max-w-2xl text-lg leading-relaxed text-ink-soft">
+        {t("When you can read this, the next course is")}{" "}
+        <a
+          href="https://temper-axum.netlify.app"
+          className="text-ink underline decoration-line underline-offset-4 hover:decoration-oxide"
+        >
+          Temper
+        </a>
+        {t(". It teaches Axum and does not replace this one.")}
+      </p>
       <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
         {resume ? (
           <Link to="/lessons/$slug" params={{ slug: resume.slug }} className={buttonVariants()}>

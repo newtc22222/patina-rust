@@ -1,6 +1,6 @@
 # Patina
 
-Eighteen short lessons on Rust for someone who can already read a little code. Ownership is the spine. The further track covers patterns, closures, iterators, hash maps, modules, and the traits you actually use.
+Eighteen short lessons on Rust for someone who can already read a little code. Ownership is the spine. The further track covers patterns, closures, iterators, hash maps, modules, and the traits you actually use. The next course is [Temper](https://temper-axum.netlify.app). It teaches Axum and does not replace this one.
 
 Progress stays in the browser. There is no account.
 

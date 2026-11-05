@@ -752,4 +752,6 @@ export const courseVi: Record<string, string> = {
   "Loops": "Vòng lặp",
   "Always": "Luôn luôn",
   "prints": "in ra",
+  "When you can read this, the next course is": "Khi bạn đọc được khóa này, khóa tiếp theo là",
+  ". It teaches Axum and does not replace this one.": ". Khóa đó dạy Axum và không thay thế khóa này.",
 };
