@@ -9,6 +9,4 @@ npm install
 npm run dev
 ```
 
-Netlify builds with `NITRO_PRESET=netlify` (`netlify.toml`). The default local production build targets Vercel.
-
-The prompt for a separate Axum course, in this same design, is [prompts/rust-frameworks.md](prompts/rust-frameworks.md).
+Netlify builds with `NITRO_PRESET=netlify` (`netlify.toml`). The default local production build targets Vercel. The live page is [patina-rust.netlify.app](https://patina-rust.netlify.app).

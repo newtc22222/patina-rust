@@ -4,7 +4,7 @@ import { PrefsBar } from "@/components/prefs-bar";
 import { cn } from "@/lib/cn";
 import { lessons } from "@/lib/course/lessons";
 import { useHydrateProgress, useProgress } from "@/lib/course/progress";
-import { useHydratePrefs } from "@/lib/i18n/prefs";
+import { useHydratePrefs, usePrefs } from "@/lib/i18n/prefs";
 import { useT } from "@/lib/i18n/use-t";
 
 const links = [
@@ -17,6 +17,7 @@ export function Shell({ children }: { children: ReactNode }) {
   useHydrateProgress();
   useHydratePrefs();
   const t = useT();
+  const showTermNote = usePrefs((state) => state.ready && state.locale === "vi");
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const ready = useProgress((state) => state.ready);
   const done = useProgress((state) => state.done);
@@ -82,6 +83,18 @@ export function Shell({ children }: { children: ReactNode }) {
             "Patina is a short path through Rust's core ideas. It does not compile your code, and it is not the language reference. Progress stays in this browser.",
           )}
         </p>
+        <p className="mx-auto mt-3 max-w-5xl text-sm text-muted">
+          {t("Live site")}{" "}
+          <a
+            href="https://patina-rust.netlify.app"
+            className="text-ink underline decoration-line underline-offset-4 hover:decoration-oxide"
+          >
+            patina-rust.netlify.app
+          </a>
+        </p>
+        {showTermNote ? (
+          <p className="mx-auto mt-3 max-w-5xl text-sm text-muted">mutable: có thể thay đổi.</p>
+        ) : null}
       </footer>
     </>
   );
