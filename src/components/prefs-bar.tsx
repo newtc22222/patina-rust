@@ -1,42 +1,32 @@
 import type { ReactNode } from "react";
-import { Moon, Sun } from "lucide-react";
+import { Languages, Moon, Sun } from "lucide-react";
 import { usePrefs, type Locale, type Theme } from "@/lib/i18n/prefs";
 import { useT } from "@/lib/i18n/use-t";
 import { cn } from "@/lib/cn";
 
-function Toggle({
-  checked,
-  onChange,
+function IconButton({
+  pressed,
   label,
-  text,
-  icon,
+  onClick,
+  children,
 }: {
-  checked: boolean;
-  onChange: (next: boolean) => void;
+  pressed?: boolean;
   label: string;
-  text?: string;
-  icon?: ReactNode;
+  onClick: () => void;
+  children: ReactNode;
 }) {
   return (
     <button
       type="button"
-      role="switch"
-      aria-checked={checked}
+      aria-pressed={pressed}
       aria-label={label}
-      onClick={() => onChange(!checked)}
-      className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full border border-line bg-card pr-2.5 pl-1.5"
+      onClick={onClick}
+      className={cn(
+        "inline-flex size-11 shrink-0 items-center justify-center rounded-md border border-line bg-card text-ink",
+        pressed && "border-oxide bg-oxide-soft",
+      )}
     >
-      <span className="relative h-6 w-11 rounded-full bg-paper-2" aria-hidden="true">
-        <span
-          className={cn(
-            "absolute top-0.5 left-0.5 flex size-5 items-center justify-center rounded-full bg-oxide text-paper motion-safe:transition-transform",
-            checked && "translate-x-5",
-          )}
-        >
-          {icon}
-        </span>
-      </span>
-      {text ? <span className="font-mono text-xs text-ink">{text}</span> : null}
+      {children}
     </button>
   );
 }
@@ -52,18 +42,24 @@ export function PrefsBar() {
 
   return (
     <div className="flex items-center gap-1.5">
-      <Toggle
-        checked={vietnamese}
-        onChange={(next) => setLocale((next ? "vi" : "en") satisfies Locale)}
-        label={t("Language")}
-        text={vietnamese ? "VI" : "EN"}
-      />
-      <Toggle
-        checked={dark}
-        onChange={(next) => setTheme((next ? "dark" : "light") satisfies Theme)}
+      <IconButton
+        pressed={vietnamese}
+        label={`${t("Language")}: ${vietnamese ? "VI" : "EN"}`}
+        onClick={() => setLocale((vietnamese ? "en" : "vi") satisfies Locale)}
+      >
+        <Languages className="size-4" aria-hidden="true" />
+      </IconButton>
+      <IconButton
+        pressed={dark}
         label={dark ? t("Dark") : t("Light")}
-        icon={dark ? <Moon className="size-3" aria-hidden="true" /> : <Sun className="size-3" aria-hidden="true" />}
-      />
+        onClick={() => setTheme((dark ? "light" : "dark") satisfies Theme)}
+      >
+        {dark ? (
+          <Moon className="size-4" aria-hidden="true" />
+        ) : (
+          <Sun className="size-4" aria-hidden="true" />
+        )}
+      </IconButton>
     </div>
   );
 }
