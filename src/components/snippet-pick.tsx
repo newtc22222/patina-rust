@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useT } from "@/lib/i18n/use-t";
 import { Highlighted } from "@/components/code-block";
 import { Rich } from "@/components/rich";
 import { cn } from "@/lib/cn";
@@ -19,6 +20,7 @@ export function SnippetPick({
   why: string;
 }) {
   const [picked, setPicked] = useState<"a" | "b" | null>(null);
+  const t = useT();
   const options = [
     { id: "a" as const, code: a },
     { id: "b" as const, code: b },
@@ -58,11 +60,13 @@ export function SnippetPick({
       </div>
       {picked ? (
         <p className="mt-3 text-sm leading-relaxed text-ink-soft" aria-live="polite">
-          <span className="font-medium text-ink">{picked === answer ? "This one compiles." : "This one does not compile."}</span>{" "}
+          <span className="font-medium text-ink">
+            {picked === answer ? t("This one compiles.") : t("This one does not compile.")}
+          </span>{" "}
           <Rich text={why} />
         </p>
       ) : (
-        <p className="mt-3 text-sm text-muted">Pick the version the compiler accepts.</p>
+        <p className="mt-3 text-sm text-muted">{t("Pick the version the compiler accepts.")}</p>
       )}
     </fieldset>
   );

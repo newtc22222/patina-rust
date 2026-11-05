@@ -1,4 +1,5 @@
 import { highlight, type TokenKind } from "@/lib/course/highlight";
+import { useT } from "@/lib/i18n/use-t";
 
 const kindClass: Record<TokenKind, string> = {
   plain: "text-code-fg",
@@ -13,7 +14,7 @@ const kindClass: Record<TokenKind, string> = {
 export function Highlighted({ code }: { code: string }) {
   const lines = highlight(code);
   return (
-    <pre className="overflow-x-auto px-4 py-3 text-sm leading-relaxed">
+    <pre className="max-w-full overflow-x-auto px-4 py-3 text-sm leading-relaxed">
       <code>
         {lines.map((line, index) => (
           <span key={index} className="flex">
@@ -35,8 +36,9 @@ export function Highlighted({ code }: { code: string }) {
 }
 
 export function CodeBlock({ code, caption, out }: { code: string; caption?: string; out?: string }) {
+  const t = useT();
   return (
-    <figure className="overflow-hidden rounded-md bg-code text-code-fg">
+    <figure className="max-w-full overflow-hidden rounded-md bg-code text-code-fg">
       {caption ? (
         <figcaption className="border-b border-code-line px-4 py-2 font-mono text-xs text-code-dim">
           {caption}
@@ -45,7 +47,7 @@ export function CodeBlock({ code, caption, out }: { code: string; caption?: stri
       <Highlighted code={code} />
       {out ? (
         <div className="border-t border-code-line px-4 py-3">
-          <p className="font-mono text-xs text-code-dim">prints</p>
+          <p className="font-mono text-xs text-code-dim">{t("prints")}</p>
           <pre className="mt-1 whitespace-pre-wrap text-sm text-code-fg">{out}</pre>
         </div>
       ) : null}

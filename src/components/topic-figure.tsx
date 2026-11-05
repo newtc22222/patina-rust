@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { useT } from "@/lib/i18n/use-t";
 
 function Frame({
   kicker,
@@ -12,15 +13,21 @@ function Frame({
   label: string;
   children: ReactNode;
 }) {
+  const t = useT();
   return (
-    <figure className="overflow-hidden rounded-lg border border-line bg-card" aria-label={label}>
+    <figure className="overflow-hidden rounded-lg border border-line bg-card" aria-label={t(label)}>
       <figcaption className="border-b border-line px-4 py-2 font-mono text-xs tracking-wide text-oxide">
-        {kicker}
+        {t(kicker)}
       </figcaption>
       <div className="px-4 py-5">{children}</div>
-      <p className="border-t border-line px-4 py-3 text-sm leading-relaxed text-ink-soft">{caption}</p>
+      <p className="border-t border-line px-4 py-3 text-sm leading-relaxed text-ink-soft">{t(caption)}</p>
     </figure>
   );
+}
+
+function Tx({ text }: { text: string }) {
+  const t = useT();
+  return t(text);
 }
 
 function Mover({ className, children }: { className?: string; children: ReactNode }) {
@@ -59,15 +66,16 @@ function Track({
   chip: string;
   gate?: boolean;
 }) {
+  const t = useT();
   return (
     <div>
       <div className="mb-1 flex justify-between font-mono text-xs text-muted">
-        <span>{name}</span>
-        <span>{end}</span>
+        <span>{t(name)}</span>
+        <span>{t(end)}</span>
       </div>
       <div className="patina-lane rounded-sm bg-paper">
         {gate ? <span className="patina-gate" aria-hidden="true" /> : null}
-        <Mover className={mover}>{chip}</Mover>
+        <Mover className={mover}>{t(chip)}</Mover>
       </div>
     </div>
   );
@@ -106,7 +114,7 @@ function Bindings() {
         <div className="rounded-md border border-line bg-paper px-3 py-3">
           <p className="font-mono text-xs text-muted">let year</p>
           <p className="mt-2 font-display text-3xl text-ink tabular-nums">2026</p>
-          <p className="mt-1 font-mono text-xs text-muted">locked</p>
+          <p className="mt-1 font-mono text-xs text-muted"><Tx text="locked" /></p>
         </div>
         <div className="rounded-md border border-oxide bg-paper px-3 py-3">
           <p className="font-mono text-xs text-oxide">let mut score</p>
@@ -117,7 +125,7 @@ function Bindings() {
             </span>
             <span className="patina-swap-b">1</span>
           </p>
-          <p className="mt-1 font-mono text-xs text-muted">changes in place</p>
+          <p className="mt-1 font-mono text-xs text-muted"><Tx text="changes in place" /></p>
         </div>
       </div>
     </Frame>
@@ -131,11 +139,11 @@ function Types() {
       label="String owns a buffer. A string slice only views it."
       caption="The owned buffer can grow. The &str is a window onto the front of it, not a second copy."
     >
-      <p className="font-mono text-xs text-muted">String, owned</p>
+      <p className="font-mono text-xs text-muted"><Tx text="String, owned" /></p>
       <div className="patina-grow mt-2 max-w-full overflow-hidden whitespace-nowrap rounded-sm border border-oxide bg-paper px-2 py-2 font-mono text-sm text-ink">
         Patina course
       </div>
-      <p className="mt-4 font-mono text-xs text-muted">&str, borrowed view</p>
+      <p className="mt-4 font-mono text-xs text-muted"><Tx text="&str, borrowed view" /></p>
       <div className="relative mt-2 inline-block font-mono text-sm">
         <div className="rounded-sm border border-line bg-paper px-2 py-2 text-muted">Patina course</div>
         <div className="patina-window" aria-hidden="true" />
@@ -153,11 +161,11 @@ function Flow() {
     >
       <div className="grid grid-cols-2 gap-2">
         <div className="rounded-md border border-oxide bg-oxide-soft px-3 py-3">
-          <p className="font-mono text-xs text-oxide">taken</p>
+          <p className="font-mono text-xs text-oxide"><Tx text="taken" /></p>
           <p className="mt-1 font-display text-2xl text-ink">high</p>
         </div>
         <div className="rounded-md border border-dashed border-line px-3 py-3">
-          <p className="font-mono text-xs text-muted">not taken</p>
+          <p className="font-mono text-xs text-muted"><Tx text="not taken" /></p>
           <p className="mt-1 font-display text-2xl text-muted">low</p>
         </div>
       </div>
@@ -207,14 +215,14 @@ function Ownership() {
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <p className="font-mono text-xs text-muted">i32, copied</p>
+          <p className="font-mono text-xs text-muted"><Tx text="i32, copied" /></p>
           <div className="mt-2 flex gap-2">
             <NameCard name="x" value="5" />
             <NameCard name="y" value="5" className="patina-appear" />
           </div>
         </div>
         <div>
-          <p className="font-mono text-xs text-muted">String, moved</p>
+          <p className="font-mono text-xs text-muted"><Tx text="String, moved" /></p>
           <div className="mt-2 flex justify-between font-mono text-xs text-muted">
             <span>a</span>
             <span>b</span>
@@ -246,14 +254,14 @@ function Borrows() {
     >
       <div className="flex flex-wrap items-center gap-2">
         <span className="patina-phase-read rounded-sm border border-ink bg-paper px-3 py-2 font-mono text-sm text-ink">
-          reader
+          <Tx text="reader" />
         </span>
         <span className="patina-phase-read patina-delay rounded-sm border border-ink bg-paper px-3 py-2 font-mono text-sm text-ink">
-          reader
+          <Tx text="reader" />
         </span>
-        <span className="px-1 font-mono text-xs text-muted">or</span>
+        <span className="px-1 font-mono text-xs text-muted"><Tx text="or" /></span>
         <span className="patina-phase-write rounded-sm border border-oxide bg-oxide-soft px-3 py-2 font-mono text-sm text-ink">
-          writer
+          <Tx text="writer" />
         </span>
       </div>
       <p className="mt-4 font-mono text-lg text-ink">
@@ -288,6 +296,7 @@ function Structs() {
 }
 
 function Enums() {
+  const t = useT();
   const rows = ["Draft", "Published { readers: 40 }", "Archived(reason)"];
   return (
     <Frame
@@ -299,8 +308,8 @@ function Enums() {
         <div className="patina-enum-hl" aria-hidden="true" />
         <ul>
           {rows.map((row) => (
-            <li key={row} className="relative z-10 flex h-11 items-center px-3 font-mono text-sm text-ink">
-              {row}
+            <li key={t(row)} className="relative z-10 flex h-11 items-center px-3 font-mono text-sm text-ink">
+              {t(row)}
             </li>
           ))}
         </ul>
@@ -349,6 +358,7 @@ function Together() {
 }
 
 function Patterns() {
+  const t = useT();
   const rows = ["&found", "Some(name) → print", "found still owns it"];
   return (
     <Frame
@@ -360,8 +370,8 @@ function Patterns() {
         <div className="patina-hl" aria-hidden="true" />
         <ul>
           {rows.map((row) => (
-            <li key={row} className="relative z-10 flex h-11 items-center px-3 font-mono text-sm text-ink">
-              {row}
+            <li key={t(row)} className="relative z-10 flex h-11 items-center px-3 font-mono text-sm text-ink">
+              {t(row)}
             </li>
           ))}
         </ul>
@@ -400,7 +410,7 @@ function Iterators() {
       label="filter skips a borrow. map builds a new vector."
       caption="ore is too short for this walk, so it is not copied out. rust and slowly become new Strings. The original three stay owned."
     >
-      <p className="font-mono text-xs text-muted">iter, borrowed</p>
+      <p className="font-mono text-xs text-muted"><Tx text="iter, borrowed" /></p>
       <div className="mt-2 grid grid-cols-3">
         {["rust", "ore", "slowly"].map((word) => (
           <div
@@ -415,7 +425,7 @@ function Iterators() {
           </div>
         ))}
       </div>
-      <p className="mt-4 font-mono text-xs text-muted">collected</p>
+      <p className="mt-4 font-mono text-xs text-muted"><Tx text="collected" /></p>
       <div className="patina-fade-in mt-2 grid grid-cols-2">
         {["RUST", "SLOWLY"].map((word) => (
           <div
@@ -453,6 +463,7 @@ function Maps() {
 }
 
 function Modules() {
+  const t = useT();
   const rows = ["main", "notes::Note", "minutes stays private"];
   return (
     <Frame
@@ -464,8 +475,8 @@ function Modules() {
         <div className="patina-hl" aria-hidden="true" />
         <ul>
           {rows.map((row) => (
-            <li key={row} className="relative z-10 flex h-11 items-center px-3 font-mono text-sm text-ink">
-              {row}
+            <li key={t(row)} className="relative z-10 flex h-11 items-center px-3 font-mono text-sm text-ink">
+              {t(row)}
             </li>
           ))}
         </ul>

@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from '@tanstack/react-router'
+import { useT } from "@/lib/i18n/use-t";
 import {
   bindingRows,
   borrowRows,
@@ -18,40 +19,41 @@ export const Route = createFileRoute("/sheet")({
 });
 
 function SheetPage() {
+  const t = useT();
   return (
     <main className="mx-auto max-w-3xl px-5 py-10 md:px-8 md:py-16">
-      <p className="font-mono text-sm text-oxide">Keep this open</p>
-      <h1 className="mt-2 font-display text-4xl text-ink md:text-5xl">Pocket sheet</h1>
+      <p className="font-mono text-sm text-oxide">{t("Keep this open")}</p>
+      <h1 className="mt-2 font-display text-4xl text-ink md:text-5xl">{t("Pocket sheet")}</h1>
       <p className="mt-4 text-lg text-ink-soft">
-        The rules and the messages, compressed. Come back when a compiler note sounds like a riddle.
+        {t("The rules and the messages, compressed. Come back when a compiler note sounds like a riddle.")}
       </p>
-      <SheetTable title="Bindings" rows={bindingRows} />
-      <SheetTable title="Text" rows={textRows} />
-      <SheetTable title="Ownership" rows={ownerRows} />
-      <SheetTable title="Borrows" rows={borrowRows} />
-      <SheetTable title="Absence and failure" rows={errorRows} />
-      <SheetTable title="What the compiler means" rows={compilerRows} />
-      <SheetTable title="The next tools" rows={furtherRows} />
+      <SheetTable title={t("Bindings")} rows={bindingRows} />
+      <SheetTable title={t("Text")} rows={textRows} />
+      <SheetTable title={t("Ownership")} rows={ownerRows} />
+      <SheetTable title={t("Borrows")} rows={borrowRows} />
+      <SheetTable title={t("Absence and failure")} rows={errorRows} />
+      <SheetTable title={t("What the compiler means")} rows={compilerRows} />
+      <SheetTable title={t("The next tools")} rows={furtherRows} />
     </main>
   );
 }
 
 function SheetTable({ title, rows }: { title: string; rows: SheetRow[] }) {
+  const t = useT();
   return (
     <section className="mt-10">
       <h2 className="font-display text-2xl text-ink">{title}</h2>
-      <table className="mt-3 w-full border-t border-line text-left text-sm">
-        <tbody>
-          {rows.map((row) => (
-            <tr key={row.name} className="border-b border-line align-top">
-              <th scope="row" className="w-2/5 py-3 pr-4 font-mono text-xs font-normal break-words text-ink">
-                {row.name}
-              </th>
-              <td className="py-3 text-ink-soft">{row.means}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <div className="mt-3 border-t border-line">
+        {rows.map((row) => (
+          <div
+            key={row.name}
+            className="grid gap-1 border-b border-line py-3 sm:grid-cols-3 sm:gap-6"
+          >
+            <p className="font-mono text-xs break-words text-ink">{t(row.name)}</p>
+            <p className="text-sm text-ink-soft sm:col-span-2">{t(row.means)}</p>
+          </div>
+        ))}
+      </div>
     </section>
   );
 }

@@ -5,27 +5,67 @@
 @import "@fontsource/ibm-plex-mono/latin-500.css";
 @import "tailwindcss";
 
-@theme {
+:root {
+  color-scheme: light;
+  --paper: #f3efe6;
+  --paper-2: #e6dfd2;
+  --card: #fbf8f2;
+  --ink: #1c1915;
+  --ink-soft: #3f382f;
+  --muted: #5e564e;
+  --line: #ddd4c6;
+  --oxide: #c24e28;
+  --oxide-deep: #8c3518;
+  --oxide-soft: #f6e4dc;
+  --code: #241f1b;
+  --code-fg: #f6f1e8;
+  --code-dim: #b7aa9c;
+  --code-key: #f0b08a;
+  --code-str: #e7d3a4;
+  --code-line: #3c352e;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #161311;
+  --paper-2: #241f1b;
+  --card: #1e1a17;
+  --ink: #f3efe6;
+  --ink-soft: #e6dfd2;
+  --muted: #b7aa9c;
+  --line: #3c352e;
+  --oxide: #e39a7c;
+  --oxide-deep: #c24e28;
+  --oxide-soft: #3a2822;
+  --code: #100e0c;
+  --code-fg: #f6f1e8;
+  --code-dim: #b7aa9c;
+  --code-key: #f0b08a;
+  --code-str: #e7d3a4;
+  --code-line: #3c352e;
+}
+
+@theme inline {
   --font-display: "Fraunces Variable", Georgia, serif;
   --font-sans: "Outfit Variable", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
-  --color-paper: #f3efe6;
-  --color-paper-2: #e6dfd2;
-  --color-card: #fbf8f2;
-  --color-ink: #1c1915;
-  --color-ink-soft: #3f382f;
-  --color-muted: #5e564e;
-  --color-line: #ddd4c6;
-  --color-oxide: #c24e28;
-  --color-oxide-deep: #8c3518;
-  --color-oxide-soft: #f6e4dc;
-  --color-code: #241f1b;
-  --color-code-fg: #f6f1e8;
-  --color-code-dim: #b7aa9c;
-  --color-code-key: #f0b08a;
-  --color-code-str: #e7d3a4;
-  --color-code-line: #3c352e;
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-oxide: var(--oxide);
+  --color-oxide-deep: var(--oxide-deep);
+  --color-oxide-soft: var(--oxide-soft);
+  --color-code: var(--code);
+  --color-code-fg: var(--code-fg);
+  --color-code-dim: var(--code-dim);
+  --color-code-key: var(--code-key);
+  --color-code-str: var(--code-str);
+  --color-code-line: var(--code-line);
 
   --radius-sm: 0.375rem;
   --radius-md: 0.75rem;

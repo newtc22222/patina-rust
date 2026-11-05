@@ -1,4 +1,5 @@
 import { Rich } from "@/components/rich";
+import { useT } from "@/lib/i18n/use-t";
 import { cn } from "@/lib/cn";
 import type { Lesson } from "@/lib/course/types";
 import { useProgress } from "@/lib/course/progress";
@@ -11,6 +12,7 @@ export function Quiz({ lesson }: { lesson: Lesson }) {
   const shown = ready ? answers : {};
   const correctCount = lesson.quiz.filter((question) => shown[question.id] === question.answer).length;
   const complete = correctCount === lesson.quiz.length;
+  const t = useT();
 
   function choose(id: string, choice: string) {
     const question = lesson.quiz.find((item) => item.id === id);
@@ -24,12 +26,14 @@ export function Quiz({ lesson }: { lesson: Lesson }) {
   return (
     <section className="mt-12 border-t border-line pt-8" aria-labelledby="check-heading">
       <h2 id="check-heading" className="font-display text-3xl text-ink">
-        Check
+        {t("Check")}
       </h2>
       <p className="mt-2 text-ink-soft">
         {complete
-          ? "All three landed. This lesson is marked done on this browser."
-          : `${correctCount} of ${lesson.quiz.length} correct. A wrong answer can be changed.`}
+          ? t("All three landed. This lesson is marked done on this browser.")
+          : t("{n} of {total} correct. A wrong answer can be changed.")
+              .replace("{n}", String(correctCount))
+              .replace("{total}", String(lesson.quiz.length))}
       </p>
       <ol className="mt-6 space-y-8">
         {lesson.quiz.map((question, index) => {
@@ -40,7 +44,7 @@ export function Quiz({ lesson }: { lesson: Lesson }) {
               <p className="font-mono text-xs text-muted">
                 {index + 1} / {lesson.quiz.length}
               </p>
-              <p className="mt-2 font-display text-xl text-ink">{question.prompt}</p>
+              <p className="mt-2 font-display text-xl text-ink">{t(question.prompt)}</p>
               <ul className="mt-3 space-y-2">
                 {question.choices.map((choice) => {
                   const selected = picked === choice.id;
@@ -59,7 +63,7 @@ export function Quiz({ lesson }: { lesson: Lesson }) {
                         )}
                       >
                         <span className="font-mono text-sm text-oxide">{choice.id.toUpperCase()}</span>
-                        <span className="text-ink">{choice.label}</span>
+                        <span className="text-ink">{t(choice.label)}</span>
                       </button>
                     </li>
                   );
@@ -67,8 +71,8 @@ export function Quiz({ lesson }: { lesson: Lesson }) {
               </ul>
               {picked ? (
                 <p className="mt-3 text-sm leading-relaxed text-ink-soft" aria-live="polite">
-                  <span className="font-medium text-ink">{correct ? "Yes." : "Not quite."}</span>{" "}
-                  <Rich text={question.why} />
+                  <span className="font-medium text-ink">{correct ? t("Yes.") : t("Not quite.")}</span>{" "}
+                  <Rich text={t(question.why)} />
                 </p>
               ) : null}
             </li>

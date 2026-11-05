@@ -9,6 +9,7 @@ import { TopicFigure } from "@/components/topic-figure";
 import { buttonVariants } from "@/components/ui/button";
 import { lessons, neighbors, pad } from "@/lib/course/lessons";
 import { useProgress } from "@/lib/course/progress";
+import { useT } from "@/lib/i18n/use-t";
 import { cn } from "@/lib/cn";
 import type { Lesson } from "@/lib/course/types";
 import { useEffect } from "react";
@@ -20,6 +21,7 @@ export function LessonBody({ lesson }: { lesson: Lesson }) {
   const setLast = useProgress((state) => state.setLast);
   const navigate = useNavigate();
   const finished = ready && done.includes(lesson.slug);
+  const t = useT();
 
   useEffect(() => {
     if (!ready) return;
@@ -29,7 +31,7 @@ export function LessonBody({ lesson }: { lesson: Lesson }) {
   return (
     <div className="lg:flex">
       <aside className="sidebar-scroll hidden w-64 shrink-0 overflow-y-auto border-r border-line px-4 py-6 lg:block">
-        <p className="px-2 font-mono text-xs text-muted">The path</p>
+        <p className="px-2 font-mono text-xs text-muted">{t("The path")}</p>
         <ol className="mt-3 space-y-1">
           {lessons.map((item) => {
             const current = item.slug === lesson.slug;
@@ -48,7 +50,7 @@ export function LessonBody({ lesson }: { lesson: Lesson }) {
                   <span className="w-6 shrink-0 font-mono text-xs text-oxide tabular-nums">
                     {pad(item.number)}
                   </span>
-                  <span className="min-w-0 flex-1">{item.title}</span>
+                  <span className="min-w-0 flex-1">{t(item.title)}</span>
                   {complete ? <span className="sr-only">Completed</span> : null}
                 </Link>
               </li>
@@ -59,14 +61,14 @@ export function LessonBody({ lesson }: { lesson: Lesson }) {
       <article className="min-w-0 flex-1 px-5 py-8 md:px-10 md:py-12">
         <div className="mx-auto max-w-3xl">
           <p className="font-mono text-sm text-oxide">
-            {lesson.track} · Lesson {pad(lesson.number)} · {lesson.minutes} min
-            {finished ? " · done" : ""}
+            {t(lesson.track)} · {t("Lesson")} {pad(lesson.number)} · {lesson.minutes} {t("min")}
+            {finished ? ` · ${t("done")}` : ""}
           </p>
-          <h1 className="mt-2 font-display text-4xl font-medium text-ink md:text-5xl">{lesson.title}</h1>
-          <p className="mt-4 text-lg leading-relaxed text-ink-soft">{lesson.summary}</p>
+          <h1 className="mt-2 font-display text-4xl font-medium text-ink md:text-5xl">{t(lesson.title)}</h1>
+          <p className="mt-4 text-lg leading-relaxed text-ink-soft">{t(lesson.summary)}</p>
           <TopicFigure slug={lesson.slug} />
           <label className="mt-6 block lg:hidden">
-            <span className="font-mono text-xs text-muted">Jump</span>
+            <span className="font-mono text-xs text-muted">{t("Jump")}</span>
             <select
               className="mt-1 min-h-11 w-full rounded-md border border-line bg-card px-3 text-ink"
               value={lesson.slug}
@@ -79,7 +81,7 @@ export function LessonBody({ lesson }: { lesson: Lesson }) {
             >
               {lessons.map((item) => (
                 <option key={item.slug} value={item.slug}>
-                  {pad(item.number)} {item.title}
+                  {pad(item.number)} {t(item.title)}
                 </option>
               ))}
             </select>
@@ -89,14 +91,14 @@ export function LessonBody({ lesson }: { lesson: Lesson }) {
               if (block.type === "p") {
                 return (
                   <p key={index}>
-                    <Rich text={block.text} />
+                    <Rich text={t(block.text)} />
                   </p>
                 );
               }
               if (block.type === "h") {
                 return (
                   <h2 key={index} className="pt-4 font-display text-2xl text-ink md:text-3xl">
-                    {block.text}
+                    {t(block.text)}
                   </h2>
                 );
               }
@@ -105,7 +107,7 @@ export function LessonBody({ lesson }: { lesson: Lesson }) {
                   <ul key={index} className="list-disc space-y-2 pl-5">
                     {block.items.map((item) => (
                       <li key={item}>
-                        <Rich text={item} />
+                        <Rich text={t(item)} />
                       </li>
                     ))}
                   </ul>
@@ -114,31 +116,38 @@ export function LessonBody({ lesson }: { lesson: Lesson }) {
               if (block.type === "callout") {
                 return (
                   <aside key={index} className="border-l-2 border-oxide bg-card px-4 py-3">
-                    <p className="font-mono text-xs tracking-wide text-oxide">{block.title}</p>
+                    <p className="font-mono text-xs tracking-wide text-oxide">{t(block.title)}</p>
                     <p className="mt-2 text-base text-ink-soft">
-                      <Rich text={block.text} />
+                      <Rich text={t(block.text)} />
                     </p>
                   </aside>
                 );
               }
               if (block.type === "code") {
-                return <CodeBlock key={index} code={block.code} caption={block.caption} out={block.out} />;
+                return (
+                  <CodeBlock
+                    key={index}
+                    code={block.code}
+                    caption={block.caption ? t(block.caption) : undefined}
+                    out={block.out}
+                  />
+                );
               }
               if (block.type === "pick") {
                 return (
                   <SnippetPick
                     key={index}
                     name={`pick-${lesson.slug}-${index}`}
-                    prompt={block.prompt}
+                    prompt={t(block.prompt)}
                     a={block.a}
                     b={block.b}
                     answer={block.answer}
-                    why={block.why}
+                    why={t(block.why)}
                   />
                 );
               }
               if (block.type === "steps") {
-                return <OwnerStepper key={index} title={block.title} steps={block.steps} />;
+                return <OwnerStepper key={index} title={t(block.title)} steps={block.steps} />;
               }
               return (
                 <ul key={index} className="space-y-3">
@@ -150,10 +159,10 @@ export function LessonBody({ lesson }: { lesson: Lesson }) {
                         target="_blank"
                         rel="noreferrer"
                       >
-                        {item.label}
+                        {t(item.label)}
                         <ArrowUpRight className="size-4 text-oxide" aria-hidden="true" />
                       </a>
-                      <p className="mt-1 text-base text-muted">{item.note}</p>
+                      <p className="mt-1 text-base text-muted">{t(item.note)}</p>
                     </li>
                   ))}
                 </ul>
@@ -169,19 +178,19 @@ export function LessonBody({ lesson }: { lesson: Lesson }) {
                 className={buttonVariants({ variant: "quiet" })}
               >
                 <ArrowLeft className="size-4" aria-hidden="true" />
-                {pad(prev.number)} {prev.title}
+                {pad(prev.number)} {t(prev.title)}
               </Link>
             ) : (
               <span />
             )}
             {next ? (
               <Link to="/lessons/$slug" params={{ slug: next.slug }} className={buttonVariants()}>
-                {pad(next.number)} {next.title}
+                {pad(next.number)} {t(next.title)}
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
             ) : (
               <Link to="/" className={buttonVariants()}>
-                Back to the path
+                {t("Back to the path")}
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
             )}

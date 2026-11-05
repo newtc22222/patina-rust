@@ -1,8 +1,11 @@
 import type { ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
+import { PrefsBar } from "@/components/prefs-bar";
 import { cn } from "@/lib/cn";
 import { lessons } from "@/lib/course/lessons";
 import { useHydrateProgress, useProgress } from "@/lib/course/progress";
+import { useHydratePrefs } from "@/lib/i18n/prefs";
+import { useT } from "@/lib/i18n/use-t";
 
 const links = [
   { to: "/", label: "Path", match: (path: string) => path === "/" || path.startsWith("/lessons") },
@@ -12,12 +15,17 @@ const links = [
 
 export function Shell({ children }: { children: ReactNode }) {
   useHydrateProgress();
+  useHydratePrefs();
+  const t = useT();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const ready = useProgress((state) => state.ready);
   const done = useProgress((state) => state.done);
   const count = ready
     ? done.filter((slug) => lessons.some((lesson) => lesson.slug === slug)).length
     : 0;
+  const progressLabel = t("{count} of {total} lessons complete")
+    .replace("{count}", String(count))
+    .replace("{total}", String(lessons.length));
 
   return (
     <>
@@ -25,51 +33,83 @@ export function Shell({ children }: { children: ReactNode }) {
         href="#content"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-card focus:px-3 focus:py-2"
       >
-        Skip to content
+        {t("Skip to content")}
       </a>
       <header className="sticky top-0 z-20 bg-paper">
         <div className="h-1 bg-oxide" />
         <div className="border-b border-line">
-          <div className="mx-auto flex h-14 max-w-5xl items-center gap-3 px-5 md:px-8">
-          <Link to="/" className="flex items-center gap-2">
-            <img src="/favicon.svg" alt="" width={28} height={28} className="size-7" />
-            <span className="font-display text-lg text-ink">Patina</span>
-          </Link>
-          <nav className="ml-auto flex items-center gap-1 sm:gap-2" aria-label="Course">
-            {links.map((link) => {
-              const active = link.match(pathname);
-              return (
+          <div className="mx-auto max-w-5xl px-5 md:px-8">
+            <div className="flex min-h-14 items-center gap-3">
+              <Link to="/" className="flex min-w-0 items-center gap-2">
+                <img src="/favicon.svg" alt="" width={28} height={28} className="size-7 shrink-0" />
+                <span className="font-display text-lg text-ink">Patina</span>
+              </Link>
+              <nav className="ml-4 hidden items-center gap-1 md:flex" aria-label={t("Course")}>
+                {links.map((link) => (
+                  <NavLink key={link.to} link={link} pathname={pathname} label={t(link.label)} />
+                ))}
+              </nav>
+              <div className="ml-auto flex items-center gap-2">
+                <PrefsBar />
                 <Link
-                  key={link.to}
-                  to={link.to}
-                  aria-current={active ? "page" : undefined}
-                  className={cn(
-                    "inline-flex min-h-11 items-center rounded-md px-2 text-sm sm:px-3",
-                    active ? "text-ink" : "text-muted hover:text-ink",
-                  )}
+                  to="/"
+                  className="hidden min-h-11 items-center font-mono text-sm text-muted tabular-nums sm:inline-flex"
+                  aria-label={progressLabel}
                 >
-                  {link.label}
+                  {count}/{lessons.length}
                 </Link>
-              );
-            })}
-            <Link
-              to="/"
-              className="inline-flex min-h-11 items-center px-2 font-mono text-sm text-muted tabular-nums"
-              aria-label={`${count} of ${lessons.length} lessons complete`}
-            >
-              {count}/{lessons.length}
-            </Link>
-          </nav>
-        </div>
+              </div>
+            </div>
+            <nav className="flex items-center border-t border-line md:hidden" aria-label={t("Course")}>
+              {links.map((link) => (
+                <NavLink key={link.to} link={link} pathname={pathname} label={t(link.label)} wide />
+              ))}
+              <Link
+                to="/"
+                className="inline-flex min-h-11 items-center px-1 font-mono text-sm text-muted tabular-nums sm:hidden"
+                aria-label={progressLabel}
+              >
+                {count}/{lessons.length}
+              </Link>
+            </nav>
+          </div>
         </div>
       </header>
       <div id="content">{children}</div>
       <footer className="border-t border-line px-5 py-8 md:px-8">
         <p className="mx-auto max-w-5xl text-sm leading-relaxed text-muted">
-          Patina is a short path through Rust's core ideas. It does not compile your code, and it is
-          not the language reference. Progress stays in this browser.
+          {t(
+            "Patina is a short path through Rust's core ideas. It does not compile your code, and it is not the language reference. Progress stays in this browser.",
+          )}
         </p>
       </footer>
     </>
+  );
+}
+
+function NavLink({
+  link,
+  pathname,
+  label,
+  wide,
+}: {
+  link: (typeof links)[number];
+  pathname: string;
+  label: string;
+  wide?: boolean;
+}) {
+  const active = link.match(pathname);
+  return (
+    <Link
+      to={link.to}
+      aria-current={active ? "page" : undefined}
+      className={cn(
+        "inline-flex min-h-11 items-center rounded-md px-2 text-sm sm:px-3",
+        wide && "flex-1 justify-center px-1",
+        active ? "text-ink" : "text-muted hover:text-ink",
+      )}
+    >
+      {label}
+    </Link>
   );
 }
