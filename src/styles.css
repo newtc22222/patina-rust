@@ -1,0 +1,557 @@
+@import "@fontsource-variable/fraunces/wght.css";
+@import "@fontsource-variable/fraunces/wght-italic.css";
+@import "@fontsource-variable/outfit/wght.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Outfit Variable", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-paper: #f3efe6;
+  --color-paper-2: #e6dfd2;
+  --color-card: #fbf8f2;
+  --color-ink: #1c1915;
+  --color-ink-soft: #3f382f;
+  --color-muted: #5e564e;
+  --color-line: #ddd4c6;
+  --color-oxide: #c24e28;
+  --color-oxide-deep: #8c3518;
+  --color-oxide-soft: #f6e4dc;
+  --color-code: #241f1b;
+  --color-code-fg: #f6f1e8;
+  --color-code-dim: #b7aa9c;
+  --color-code-key: #f0b08a;
+  --color-code-str: #e7d3a4;
+  --color-code-line: #3c352e;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: var(--font-mono);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-oxide);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-oxide-soft);
+    color: var(--color-ink);
+  }
+}
+
+.sidebar-scroll {
+  position: sticky;
+  top: 4rem;
+  max-height: calc(100dvh - 4rem);
+}
+
+.patina-lane {
+  position: relative;
+  height: 2.75rem;
+  container-type: inline-size;
+}
+
+.patina-mover {
+  position: absolute;
+  top: 0.45rem;
+  left: 0;
+  z-index: 1;
+  border: 1px solid var(--color-oxide);
+  background: var(--color-oxide-soft);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1;
+  padding: 0.4rem 0.5rem;
+  border-radius: 0.25rem;
+  white-space: nowrap;
+}
+
+.patina-gate {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 62%;
+  z-index: 2;
+  width: 3px;
+  background: var(--color-oxide);
+}
+
+.patina-swap-b,
+.patina-fade-in,
+.patina-bang,
+.patina-appear {
+  opacity: 1;
+}
+
+.patina-window {
+  position: absolute;
+  top: 0.35rem;
+  bottom: 0.35rem;
+  left: 0.35rem;
+  width: 6.6ch;
+  border: 2px solid var(--color-oxide);
+  border-radius: 0.25rem;
+}
+
+.patina-enum-hl {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 0;
+  height: 2.75rem;
+  border: 1px solid var(--color-oxide);
+  background: var(--color-oxide-soft);
+  border-radius: 0.375rem;
+}
+
+.patina-hl {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 0;
+  height: 2.75rem;
+  border: 1px solid var(--color-oxide);
+  background: var(--color-oxide-soft);
+  border-radius: 0.375rem;
+}
+
+.patina-cursor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  width: calc(100% / 3);
+  border: 2px solid var(--color-oxide);
+  border-radius: 0.375rem;
+  pointer-events: none;
+}
+
+.patina-snap-1 {
+  --dx: -1.25rem;
+  --dy: -0.75rem;
+}
+.patina-snap-2 {
+  --dx: 1.25rem;
+  --dy: 0.85rem;
+}
+.patina-snap-3 {
+  --dx: 0.4rem;
+  --dy: 1.1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .patina-to-end {
+    animation: patina-to-end 4.6s ease-in-out infinite;
+  }
+  .patina-block {
+    animation: patina-block 4.6s ease-in-out infinite;
+  }
+  .patina-hello-1,
+  .patina-hello-2,
+  .patina-hello-3 {
+    animation: patina-hello 4.4s ease-in-out infinite;
+  }
+  .patina-hello-2 {
+    animation-delay: 0.45s;
+  }
+  .patina-hello-3 {
+    animation-delay: 0.9s;
+  }
+  .patina-swap-a {
+    animation: patina-swap-out 3.2s ease-in-out infinite;
+  }
+  .patina-swap-b {
+    animation: patina-swap-in 3.2s ease-in-out infinite;
+  }
+  .patina-grow {
+    animation: patina-grow 4.2s ease-in-out infinite;
+  }
+  .patina-window {
+    animation: patina-window 4.2s ease-in-out infinite;
+  }
+  .patina-pip {
+    animation: patina-pip 2.4s ease-in-out infinite;
+  }
+  .patina-pip:nth-child(2) {
+    animation-delay: 0.35s;
+  }
+  .patina-pip:nth-child(3) {
+    animation-delay: 0.7s;
+  }
+  .patina-fade-out {
+    animation: patina-fade-out 3.6s ease-in-out infinite;
+  }
+  .patina-fade-in {
+    animation: patina-fade-in 3.6s ease-in-out infinite;
+  }
+  .patina-appear {
+    animation: patina-appear 3.4s ease-in-out infinite;
+  }
+  .patina-phase-read {
+    animation: patina-phase-read 5s ease-in-out infinite;
+  }
+  .patina-delay {
+    animation-delay: 0.15s;
+  }
+  .patina-phase-write {
+    animation: patina-phase-write 5s ease-in-out infinite;
+  }
+  .patina-bang {
+    animation: patina-bang 5s ease-in-out infinite;
+  }
+  .patina-snap {
+    animation: patina-snap 4.2s ease-in-out infinite;
+  }
+  .patina-enum-hl {
+    animation: patina-enum 5.4s ease-in-out infinite;
+  }
+  .patina-cursor {
+    animation: patina-cursor 4.2s ease-in-out infinite;
+  }
+  .patina-step {
+    animation: patina-step 240ms ease;
+  }
+  .patina-hl {
+    animation: patina-two 4.8s ease-in-out infinite;
+  }
+  .patina-dim {
+    animation: patina-dim 4.4s ease-in-out infinite;
+  }
+}
+
+@keyframes patina-to-end {
+  0%,
+  12% {
+    transform: translateX(0);
+  }
+  48%,
+  74% {
+    transform: translateX(calc(100cqi - 100%));
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes patina-block {
+  0%,
+  12% {
+    transform: translateX(0);
+  }
+  40% {
+    transform: translateX(calc(62cqi - 100%));
+  }
+  48% {
+    transform: translateX(calc(54cqi - 100%));
+  }
+  70%,
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes patina-hello {
+  0%,
+  12% {
+    opacity: 0.28;
+  }
+  28%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.28;
+  }
+}
+
+@keyframes patina-swap-out {
+  0%,
+  35% {
+    opacity: 1;
+  }
+  50%,
+  85% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes patina-swap-in {
+  0%,
+  35% {
+    opacity: 0;
+  }
+  50%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes patina-grow {
+  0%,
+  22% {
+    max-width: 7.2ch;
+  }
+  62%,
+  100% {
+    max-width: 16ch;
+  }
+}
+
+@keyframes patina-window {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes patina-pip {
+  0%,
+  100% {
+    background: var(--color-paper);
+    color: var(--color-muted);
+    border-color: var(--color-line);
+  }
+  28%,
+  52% {
+    background: var(--color-oxide);
+    color: var(--color-paper);
+    border-color: var(--color-oxide);
+  }
+}
+
+@keyframes patina-fade-out {
+  0%,
+  18% {
+    opacity: 1;
+  }
+  42%,
+  78% {
+    opacity: 0.25;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes patina-fade-in {
+  0%,
+  18% {
+    opacity: 0.25;
+  }
+  42%,
+  78% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes patina-appear {
+  0%,
+  20% {
+    opacity: 0;
+  }
+  45%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes patina-phase-read {
+  0%,
+  10% {
+    opacity: 0.3;
+  }
+  22%,
+  42% {
+    opacity: 1;
+  }
+  58%,
+  100% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes patina-phase-write {
+  0%,
+  48% {
+    opacity: 0.3;
+  }
+  62%,
+  86% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes patina-bang {
+  0%,
+  55% {
+    opacity: 0;
+  }
+  68%,
+  86% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes patina-snap {
+  0%,
+  18% {
+    transform: translate(var(--dx), var(--dy));
+  }
+  52%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes patina-enum {
+  0%,
+  22% {
+    transform: translateY(0);
+  }
+  36%,
+  58% {
+    transform: translateY(2.75rem);
+  }
+  72%,
+  100% {
+    transform: translateY(5.5rem);
+  }
+}
+
+@keyframes patina-cursor {
+  0%,
+  16% {
+    transform: translateX(0);
+  }
+  34%,
+  50% {
+    transform: translateX(100%);
+  }
+  68%,
+  84% {
+    transform: translateX(200%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes patina-step {
+  from {
+    opacity: 0;
+    transform: translateY(0.4rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes patina-two {
+  0%,
+  18% {
+    transform: translateY(0);
+  }
+  34%,
+  52% {
+    transform: translateY(2.75rem);
+  }
+  68%,
+  86% {
+    transform: translateY(5.5rem);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes patina-dim {
+  0%,
+  22% {
+    opacity: 1;
+  }
+  46%,
+  78% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
