@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 import { useT } from "@/lib/i18n/use-t";
 import {
   bindingRows,
@@ -33,6 +33,11 @@ function SheetPage() {
       <SheetTable title={t("Borrows")} rows={borrowRows} />
       <SheetTable title={t("Absence and failure")} rows={errorRows} />
       <SheetTable title={t("What the compiler means")} rows={compilerRows} />
+      <p className="mt-3 text-sm text-ink-soft">
+        <Link to="/errors" className="text-ink underline decoration-line underline-offset-4 hover:decoration-oxide">
+          {t("Read the four numbered notes")}
+        </Link>
+      </p>
       <SheetTable title={t("The next tools")} rows={furtherRows} />
     </main>
   );

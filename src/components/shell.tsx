@@ -11,6 +11,7 @@ const links = [
   { to: "/", label: "Path", match: (path: string) => path === "/" || path.startsWith("/lessons") },
   { to: "/glossary", label: "Glossary", match: (path: string) => path.startsWith("/glossary") },
   { to: "/sheet", label: "Sheet", match: (path: string) => path.startsWith("/sheet") },
+  { to: "/errors", label: "Errors", match: (path: string) => path.startsWith("/errors") },
 ] as const;
 
 export function Shell({ children }: { children: ReactNode }) {
@@ -61,13 +62,13 @@ export function Shell({ children }: { children: ReactNode }) {
                 </Link>
               </div>
             </div>
-            <nav className="flex items-center border-t border-line md:hidden" aria-label={t("Course")}>
+            <nav className="flex flex-wrap items-center border-t border-line md:hidden" aria-label={t("Course")}>
               {links.map((link) => (
                 <NavLink key={link.to} link={link} pathname={pathname} label={t(link.label)} wide />
               ))}
               <Link
                 to="/"
-                className="inline-flex min-h-11 items-center px-1 font-mono text-sm text-muted tabular-nums sm:hidden"
+                className="inline-flex min-h-11 shrink-0 items-center px-2 font-mono text-sm text-muted tabular-nums sm:hidden"
                 aria-label={progressLabel}
               >
                 {count}/{lessons.length}
@@ -118,7 +119,7 @@ function NavLink({
       aria-current={active ? "page" : undefined}
       className={cn(
         "inline-flex min-h-11 items-center rounded-md px-2 text-sm sm:px-3",
-        wide && "flex-1 justify-center px-1",
+        wide && "shrink-0 px-2.5",
         active ? "text-ink" : "text-muted hover:text-ink",
       )}
     >

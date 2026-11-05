@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ErrorsRouteImport } from './routes/errors'
 import { Route as GlossaryRouteImport } from './routes/glossary'
 import { Route as SheetRouteImport } from './routes/sheet'
 import { Route as LessonsSlugRouteImport } from './routes/lessons/$slug'
@@ -17,6 +18,11 @@ import { Route as LessonsSlugRouteImport } from './routes/lessons/$slug'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ErrorsRoute = ErrorsRouteImport.update({
+  id: '/errors',
+  path: '/errors',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GlossaryRoute = GlossaryRouteImport.update({
@@ -37,12 +43,14 @@ const LessonsSlugRoute = LessonsSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/errors': typeof ErrorsRoute
   '/glossary': typeof GlossaryRoute
   '/sheet': typeof SheetRoute
   '/lessons/$slug': typeof LessonsSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/errors': typeof ErrorsRoute
   '/glossary': typeof GlossaryRoute
   '/sheet': typeof SheetRoute
   '/lessons/$slug': typeof LessonsSlugRoute
@@ -50,20 +58,22 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/errors': typeof ErrorsRoute
   '/glossary': typeof GlossaryRoute
   '/sheet': typeof SheetRoute
   '/lessons/$slug': typeof LessonsSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/glossary' | '/sheet' | '/lessons/$slug'
+  fullPaths: '/' | '/errors' | '/glossary' | '/sheet' | '/lessons/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/glossary' | '/sheet' | '/lessons/$slug'
-  id: '__root__' | '/' | '/glossary' | '/sheet' | '/lessons/$slug'
+  to: '/' | '/errors' | '/glossary' | '/sheet' | '/lessons/$slug'
+  id: '__root__' | '/' | '/errors' | '/glossary' | '/sheet' | '/lessons/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ErrorsRoute: typeof ErrorsRoute
   GlossaryRoute: typeof GlossaryRoute
   SheetRoute: typeof SheetRoute
   LessonsSlugRoute: typeof LessonsSlugRoute
@@ -76,6 +86,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/errors': {
+      id: '/errors'
+      path: '/errors'
+      fullPath: '/errors'
+      preLoaderRoute: typeof ErrorsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/glossary': {
@@ -104,6 +121,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ErrorsRoute: ErrorsRoute,
   GlossaryRoute: GlossaryRoute,
   SheetRoute: SheetRoute,
   LessonsSlugRoute: LessonsSlugRoute,

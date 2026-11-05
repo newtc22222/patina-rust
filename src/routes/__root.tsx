@@ -59,7 +59,7 @@ function NotFound() {
       <p className="font-mono text-sm text-oxide">404</p>
       <h1 className="mt-2 font-display text-4xl text-ink">{t("That page is not on the path.")}</h1>
       <p className="mt-3 text-ink-soft">
-        {t("The lessons, the glossary, and the pocket sheet are the whole site.")}
+        {t("The lessons, the glossary, the pocket sheet, and the compiler notes are the whole site.")}
       </p>
       <Link to="/" className={cn(buttonVariants({ variant: "quiet" }), "mt-6")}>
         {t("Back to the path")}

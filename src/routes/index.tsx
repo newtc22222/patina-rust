@@ -104,6 +104,13 @@ function Home() {
         ))}
       </ol>
 
+      <p className="mt-8 text-sm text-ink-soft">
+        <Link to="/errors" className="text-ink underline decoration-line underline-offset-4 hover:decoration-oxide">
+          {t("What the compiler is saying")}
+        </Link>
+        <span className="text-muted"> — E0382, E0502, E0499, E0596.</span>
+      </p>
+
       <section className="mt-16" aria-labelledby="path-heading">
         <h2 id="path-heading" className="font-display text-3xl text-ink">
           {t("The path")}
