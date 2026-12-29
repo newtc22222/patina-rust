@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Patina has moved to Forge</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://forge.phivo.dev/">
+<style>body{font:17px/1.6 system-ui,sans-serif;max-width:34rem;margin:20vh auto;padding:0 1.5rem;color:#1c1a17;background:#f6f3ec}a{color:#b3461f}</style>
+</head><body>
+<h1>Patina is now part of Forge</h1>
+<p>Taking you there with your progress. If nothing happens, <a id="go" href="https://forge.phivo.dev/">open Forge</a>.</p>
+<script>
+var FORGE = "https://forge.phivo.dev";
+function go(keys, to, vi) {
+  if (vi && to.indexOf("/vi/") !== 0) to = "/vi" + to;
+  var url = keys.length
+    ? FORGE + "/import/#done=" + encodeURIComponent(keys.join(",")) + "&to=" + encodeURIComponent(to)
+    : FORGE + to;
+  location.replace(url);
+  var a = document.getElementById("go"); if (a) a.href = url;
+}
+function read(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
+function seg(re) { var m = location.pathname.match(re); return m ? m[1] : null; }
+
+var s = (read("patina-progress") || {}).state || {};
+var keys = (s.done || []).map(function (d) { return "patina/" + d; });
+var vi = ((read("patina-prefs") || {}).state || {}).locale === "vi";
+var slug = seg(/^\/lessons\/([\w-]+)/), page = seg(/^\/(glossary|sheet|errors)\b/);
+var to = slug ? "/patina/" + slug + "/" : page ? "/" + page + "/" : "/#patina";
+go(keys, to, vi);
+</script>
+</body></html>
